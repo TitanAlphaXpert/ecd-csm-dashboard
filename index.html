@@ -2024,96 +2024,70 @@ async function loadDashboard() {
 
 async function loadCSMDirectory() {
 
-    const csmSelect = document.getElementById("csmSelect");
-
-    const loginButton = document.getElementById("loginButton");
-
-    const message = document.getElementById("message");
-
-
     try {
 
-        if (message) {
-            message.textContent = "Loading CSM list...";
-        }
-
-
         const response = await fetch(
-
-            SUPABASE_URL + "/functions/v1/swift-api",
-
+            `${SUPABASE_URL}/functions/v1/swift-api`,
             {
-
                 method: "GET",
-
                 headers: {
-
                     "apikey": SUPABASE_PUBLISHABLE_KEY,
-
-                    "Content-Type": "application/json"
-
+                    "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
                 }
-
             }
-
         );
-
-
-        if (!response.ok) {
-
-            throw new Error(
-                "Unable to load CSM directory."
-            );
-
-        }
-
 
         const result = await response.json();
 
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.error || "Unable to load CSM directory."
+            );
+        }
 
-        const csmList = Array.isArray(result)
-            ? result
-            : (result.data || result.csms || []);
-
+        if (!Array.isArray(result.csms)) {
+            throw new Error(
+                "Unexpected CSM directory response format."
+            );
+        }
 
         csmSelect.innerHTML =
             '<option value="">Select your name</option>';
 
-
-        csmList.forEach(csm => {
+        result.csms.forEach(csm => {
 
             const option = document.createElement("option");
 
             option.value = csm.id;
-
             option.textContent = csm.csm_name;
 
             csmSelect.appendChild(option);
 
         });
 
+        // Enable the dropdown and login button only after
+        // successful directory loading.
 
-        if (message) {
-            message.textContent = "";
-        }
+        csmSelect.disabled = false;
+        loginButton.disabled = false;
 
+        message.textContent = "";
+        message.className = "message";
 
     } catch (error) {
 
-        console.error("CSM directory error:", error);
+        console.error("Directory loading failed:", error);
 
+        csmSelect.innerHTML =
+            '<option value="">Unable to load CSM directory</option>';
 
-        if (message) {
+        csmSelect.disabled = true;
+        loginButton.disabled = true;
 
-            message.textContent =
-                "Unable to load CSM list. Please refresh the page.";
-
-        }
-
-
-        if (loginButton) {
-            loginButton.disabled = true;
-        }
+        showMessage(
+            "Unable to load CSM directory: " + error.message,
+            "error"
+        );
 
     }
 
