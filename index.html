@@ -2098,195 +2098,117 @@ async function loadCSMDirectory() {
 // 15. HANDLE LOGIN
 // ============================================================
 
+// ============================================================
+// 15. HANDLE LOGIN
+// ============================================================
+
 const loginForm = document.getElementById("loginForm");
 
 loginForm.addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
-
     const csmSelect = document.getElementById("csmSelect");
-
     const pinInput = document.getElementById("pinInput");
-
     const loginButton = document.getElementById("loginButton");
-
     const message = document.getElementById("message");
 
-
     const csmId = csmSelect.value;
-
     const pin = pinInput.value.trim();
-
-
-    if (!csmId || !pin) {
-
-        message.textContent =
-            "Please select your name and enter your PIN.";
-
-        return;
-
-    }
-
-
-    if (!/^\d{6}$/.test(pin)) {
-
-        message.textContent =
-            "Please enter a valid 6-digit PIN.";
-
-        return;
-
-    }
-
-
-    loginButton.disabled = true;
-
-    loginButton.textContent = "Verifying...";
 
     message.textContent = "";
 
+    if (!csmId) {
+        message.textContent = "Please select your CSM name.";
+        return;
+    }
+
+    if (!/^[0-9]{6}$/.test(pin)) {
+        message.textContent = "Please enter a valid six-digit PIN.";
+        return;
+    }
+
+    loginButton.disabled = true;
+    loginButton.textContent = "AUTHENTICATING...";
 
     try {
 
-        const response = await fetch(
+        // Use the original working Supabase Edge Function flow.
 
-            SUPABASE_URL + "/functions/v1/csm-auth",
-
+        const { data, error } = await supabase.functions.invoke(
+            "csm-auth",
             {
-
-                method: "POST",
-
-                headers: {
-
-                    "Content-Type": "application/json",
-
-                    "apikey": SUPABASE_PUBLISHABLE_KEY
-
-                },
-
-                body: JSON.stringify({
-
+                body: {
                     action: "login",
-
                     csm_id: csmId,
-
                     pin: pin
-
-                })
-
+                }
             }
-
         );
 
-
-        const result = await response.json();
-
-
-        if (!response.ok || !result.access_token || !result.refresh_token) {
-
-            throw new Error(
-
-                result.error ||
-                result.message ||
-                "Invalid login credentials."
-
-            );
-
-        }
-
-
-        // Establish the authenticated Supabase session.
-
-        const { data, error } = await supabase.auth.setSession({
-
-            access_token: result.access_token,
-
-            refresh_token: result.refresh_token
-
-        });
-
-
         if (error) {
-            throw error;
+            console.error("Authentication function error:", error);
+            throw new Error("Unable to authenticate. Please try again.");
         }
 
-
-        if (!data.session) {
-
+        if (!data || !data.success || !data.session) {
             throw new Error(
-                "Unable to establish login session."
+                data?.error || "Invalid name or PIN."
             );
-
         }
 
+        // Establish authenticated Supabase session.
 
-        // Retrieve the authenticated CSM's name.
+        const { error: sessionError } =
+            await supabase.auth.setSession({
 
-        const { data: csmData, error: csmError } = await supabase
-            .from("csm_users")
-            .select("csm_name")
-            .eq("auth_user_id", data.session.user.id)
-            .maybeSingle();
+                access_token: data.session.access_token,
 
+                refresh_token: data.session.refresh_token
 
-        if (csmError) {
-            throw csmError;
-        }
+            });
 
-
-        if (!csmData) {
-
+        if (sessionError) {
             throw new Error(
-                "Unable to identify the logged-in CSM."
+                "Unable to establish a secure session."
             );
-
         }
 
+        // Use the CSM name returned by the authentication function.
 
-        currentCsmName = csmData.csm_name;
-
-
-        // Clear PIN after successful authentication.
-
-        pinInput.value = "";
-
-
-        // Show authenticated dashboard.
+        currentCsmName = data.csm.name;
 
         headerUserName.textContent = currentCsmName;
 
-        showDashboard();
+        // Clear PIN.
 
+        pinInput.value = "";
+
+        // Display dashboard.
+
+        showDashboard();
 
         // Load dashboard data.
 
         await loadDashboard();
 
-
     } catch (error) {
 
         console.error("Login error:", error);
 
-
         message.textContent =
             error.message || "Login failed. Please try again.";
 
-
         pinInput.value = "";
-
-        pinInput.focus();
-
 
     } finally {
 
         loginButton.disabled = false;
-
         loginButton.textContent = "Login";
 
     }
 
 });
-
 
 // ============================================================
 // 16. HANDLE LOGOUT
