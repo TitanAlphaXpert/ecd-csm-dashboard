@@ -2194,14 +2194,41 @@ loginForm.addEventListener("submit", async function(event) {
 
     } catch (error) {
 
-        console.error("Login error:", error);
+    console.error("LOGIN FAILURE:", error);
 
-        message.textContent =
-            error.message || "Login failed. Please try again.";
+    let errorDetails = error.message || "Unknown login error";
 
-        pinInput.value = "";
+    // Capture additional details returned by Supabase.
 
-    } finally {
+    if (error.context) {
+
+        try {
+
+            const responseBody = await error.context.json();
+
+            console.error("SUPABASE RESPONSE:", responseBody);
+
+            errorDetails =
+                responseBody.error ||
+                responseBody.message ||
+                errorDetails;
+
+        } catch (e) {
+
+            console.error("Could not read response details:", e);
+
+        }
+
+    }
+
+    // Keep PIN temporarily so you don't need to re-enter it
+    // while diagnosing the issue.
+
+    message.textContent = "Login Error: " + errorDetails;
+
+    message.style.color = "#dc2626";
+
+} finally {
 
         loginButton.disabled = false;
         loginButton.textContent = "Login";
