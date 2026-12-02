@@ -23,9 +23,6 @@
             --border: #dfe5eb;
             --success: #16865b;
             --danger: #c43b3b;
-            --blue: #315f91;
-            --green: #26966b;
-            --gold: #d99c22;
         }
 
         * {
@@ -43,19 +40,14 @@
             flex-direction: column;
         }
 
-        /* ==============================
-           HEADER
-        ============================== */
-
         header {
-            min-height: 76px;
+            height: 76px;
             background: var(--navy);
             display: flex;
             align-items: center;
             justify-content: space-between;
             padding: 0 7%;
             color: white;
-            gap: 20px;
         }
 
         .brand {
@@ -74,7 +66,6 @@
             font-size: 13px;
             font-weight: 800;
             letter-spacing: -1px;
-            flex-shrink: 0;
         }
 
         .brand-name {
@@ -90,50 +81,12 @@
             margin-top: 4px;
         }
 
-        .header-right {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-        }
-
         .header-label {
             font-size: 11px;
             letter-spacing: 1.5px;
             color: #c5d0da;
             font-weight: 500;
         }
-
-        .header-user {
-            display: none;
-            align-items: center;
-            gap: 12px;
-            font-size: 12px;
-            color: #e5ebf0;
-        }
-
-        .header-user strong {
-            color: white;
-        }
-
-        .header-logout {
-            background: transparent;
-            border: 1px solid rgba(255,255,255,0.35);
-            color: white;
-            border-radius: 5px;
-            padding: 8px 13px;
-            font-family: inherit;
-            font-size: 11px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .header-logout:hover {
-            background: rgba(255,255,255,0.1);
-        }
-
-        /* ==============================
-           GENERAL LAYOUT
-        ============================== */
 
         main {
             flex: 1;
@@ -142,20 +95,6 @@
             justify-content: center;
             padding: 45px 20px;
         }
-
-        body.authenticated {
-            display: flex;
-            flex-direction: column;
-        }
-
-        body.authenticated main {
-            display: block;
-            padding: 30px 5%;
-        }
-
-        /* ==============================
-           LOGIN LAYOUT
-        ============================== */
 
         .login-layout {
             width: 100%;
@@ -189,9 +128,8 @@
             border-radius: 50%;
             right: -110px;
             bottom: -100px;
-            box-shadow:
-                0 0 0 35px rgba(255,255,255,0.025),
-                0 0 0 70px rgba(255,255,255,0.02);
+            box-shadow: 0 0 0 35px rgba(255,255,255,0.025),
+                        0 0 0 70px rgba(255,255,255,0.02);
         }
 
         .intro-tag {
@@ -373,288 +311,6 @@
             font-size: 14px;
         }
 
-        /* ==============================
-           DASHBOARD
-        ============================== */
-
-        #dashboardPanel {
-            display: none;
-            width: 100%;
-            max-width: 1500px;
-            margin: 0 auto;
-        }
-
-        .dashboard-heading {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 20px;
-            margin-bottom: 25px;
-        }
-
-        .dashboard-heading h1 {
-            color: var(--navy);
-            font-size: 25px;
-            font-weight: 700;
-            margin-bottom: 7px;
-        }
-
-        .dashboard-heading p {
-            color: var(--muted);
-            font-size: 12px;
-            line-height: 1.6;
-        }
-
-        .dashboard-actions {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            flex-shrink: 0;
-        }
-
-        .refresh-button {
-            background: var(--navy);
-            color: white;
-            border: none;
-            border-radius: 5px;
-            padding: 11px 17px;
-            font-family: inherit;
-            font-size: 11px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .refresh-button:hover:not(:disabled) {
-            background: var(--navy-light);
-        }
-
-        .refresh-button:disabled {
-            opacity: 0.6;
-            cursor: wait;
-        }
-
-        .last-updated {
-            font-size: 10px;
-            color: var(--muted);
-            text-align: right;
-            line-height: 1.6;
-        }
-
-        /* ==============================
-           KPI CARDS
-        ============================== */
-
-        .kpi-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 18px;
-            margin-bottom: 22px;
-        }
-
-        .kpi-card {
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 9px;
-            padding: 23px 25px;
-            box-shadow: 0 3px 12px rgba(16,36,58,0.035);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .kpi-card::before {
-            content: "";
-            position: absolute;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            width: 4px;
-            background: var(--navy);
-        }
-
-        .kpi-card:nth-child(2)::before {
-            background: var(--gold);
-        }
-
-        .kpi-card:nth-child(3)::before {
-            background: var(--green);
-        }
-
-        .kpi-label {
-            font-size: 11px;
-            font-weight: 600;
-            color: var(--muted);
-            letter-spacing: 0.4px;
-            margin-bottom: 13px;
-        }
-
-        .kpi-value {
-            font-size: 31px;
-            line-height: 1.1;
-            font-weight: 800;
-            color: var(--navy);
-            font-variant-numeric: tabular-nums;
-        }
-
-        .kpi-description {
-            color: var(--muted);
-            font-size: 10px;
-            margin-top: 10px;
-            line-height: 1.5;
-        }
-
-        /* ==============================
-           DASHBOARD CONTENT CARDS
-        ============================== */
-
-        .content-card {
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 9px;
-            box-shadow: 0 3px 12px rgba(16,36,58,0.035);
-            margin-bottom: 22px;
-            overflow: hidden;
-        }
-
-        .card-heading {
-            padding: 19px 23px;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 15px;
-        }
-
-        .card-heading h2 {
-            color: var(--navy);
-            font-size: 14px;
-            font-weight: 700;
-        }
-
-        .card-heading p {
-            font-size: 10px;
-            color: var(--muted);
-            margin-top: 5px;
-        }
-
-        .chart-container {
-            position: relative;
-            width: 100%;
-            min-height: 300px;
-            padding: 22px 25px 25px;
-        }
-
-        #plantChart {
-            width: 100% !important;
-        }
-
-        /* ==============================
-           PLANT TABLE
-        ============================== */
-
-        .table-wrapper {
-            width: 100%;
-            overflow-x: auto;
-        }
-
-        .plant-table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 850px;
-        }
-
-        .plant-table th {
-            background: #f7f9fb;
-            color: #657586;
-            font-size: 10px;
-            font-weight: 700;
-            text-align: left;
-            padding: 14px 16px;
-            border-bottom: 1px solid var(--border);
-            white-space: nowrap;
-        }
-
-        .plant-table td {
-            padding: 14px 16px;
-            font-size: 11px;
-            color: var(--text);
-            border-bottom: 1px solid #edf0f3;
-            white-space: nowrap;
-        }
-
-        .plant-table tbody tr:hover {
-            background: #fafbfd;
-        }
-
-        .plant-table td.numeric,
-        .plant-table th.numeric {
-            text-align: right;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .plant-code {
-            font-weight: 700;
-            color: var(--navy);
-        }
-
-        .total-cell {
-            font-weight: 700;
-            color: var(--navy);
-        }
-
-        .contribution-cell {
-            font-weight: 600;
-            color: var(--green);
-        }
-
-        .table-empty {
-            text-align: center !important;
-            padding: 35px !important;
-            color: var(--muted) !important;
-        }
-
-        /* ==============================
-           LOADING / ERROR STATES
-        ============================== */
-
-        .dashboard-status {
-            display: none;
-            padding: 15px 18px;
-            margin-bottom: 20px;
-            border-radius: 6px;
-            font-size: 11px;
-            line-height: 1.6;
-        }
-
-        .dashboard-status.loading {
-            display: block;
-            color: var(--blue);
-            background: #edf4fb;
-            border: 1px solid #d3e3f2;
-        }
-
-        .dashboard-status.error {
-            display: block;
-            color: var(--danger);
-            background: #fff1f1;
-            border: 1px solid #f3d1d1;
-        }
-
-        .dashboard-status.success {
-            display: block;
-            color: var(--success);
-            background: #effaf5;
-            border: 1px solid #c9eadb;
-        }
-
-        .dashboard-loading {
-            opacity: 0.55;
-            pointer-events: none;
-        }
-
-        /* ==============================
-           FOOTER
-        ============================== */
-
         footer {
             padding: 17px 7%;
             text-align: center;
@@ -664,46 +320,43 @@
             border-top: 1px solid var(--border);
         }
 
-        /* ==============================
-           RESPONSIVE DESIGN
-        ============================== */
+        .authenticated-panel {
+            display: none;
+            text-align: center;
+        }
 
-        @media (max-width: 900px) {
-            body.authenticated main {
-                padding: 25px 3%;
-            }
+        .authenticated-panel h2 {
+            color: var(--navy);
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
 
-            .kpi-grid {
-                gap: 12px;
-            }
+        .authenticated-panel p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
 
-            .kpi-card {
-                padding: 19px;
-            }
-
-            .kpi-value {
-                font-size: 27px;
-            }
+        .logout-button {
+            margin-top: 25px;
+            padding: 12px 25px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            background: white;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            color: var(--navy);
         }
 
         @media (max-width: 720px) {
             header {
                 padding: 0 20px;
-                min-height: 68px;
+                height: 68px;
             }
 
             .header-label {
                 display: none;
-            }
-
-            .header-user {
-                font-size: 10px;
-                gap: 8px;
-            }
-
-            .header-logout {
-                padding: 7px 9px;
-                font-size: 10px;
             }
 
             .login-layout {
@@ -736,71 +389,59 @@
             main {
                 padding: 25px 15px;
             }
-
-            body.authenticated main {
-                padding: 22px 14px;
-            }
-
-            .dashboard-heading {
-                flex-direction: column;
-                margin-bottom: 20px;
-            }
-
-            .dashboard-heading h1 {
-                font-size: 21px;
-            }
-
-            .dashboard-actions {
-                width: 100%;
-                justify-content: space-between;
-            }
-
-            .kpi-grid {
-                grid-template-columns: 1fr;
-                gap: 12px;
-            }
-
-            .kpi-card {
-                padding: 18px 21px;
-            }
-
-            .kpi-value {
-                font-size: 26px;
-            }
-
-            .card-heading {
-                padding: 16px;
-            }
-
-            .chart-container {
-                padding: 15px 10px 20px;
-                min-height: 250px;
-            }
-
-            .last-updated {
-                text-align: left;
-            }
         }
 
-        @media (max-width: 400px) {
-            .brand-name {
-                font-size: 14px;
-            }
-
-            .brand-subtitle {
-                font-size: 8px;
-            }
-
-            .header-user {
-                gap: 5px;
-            }
-
-            .header-logout {
-                padding: 6px 7px;
-            }
+        /* Dashboard additions; original login theme is retained. */
+        [hidden] { display: none !important; }
+        body.authenticated main { align-items: flex-start; padding: 30px 5%; }
+        .header-user { display: flex; align-items: center; gap: 12px; font-size: 12px; }
+        .header-user span { font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+        .header-user button { background: transparent; border: 1px solid #8091a3; color: white; border-radius: 5px; padding: 9px 13px; font: inherit; cursor: pointer; white-space: nowrap; }
+        .header-user button:disabled, .refresh-button:disabled { opacity: .65; cursor: not-allowed; }
+        body.authenticated .header-label { display: none; }
+        #dashboardPanel { width: 100%; max-width: 1450px; }
+        .dashboard-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+        .dashboard-heading h1 { font-size: clamp(21px,3vw,28px); color: var(--navy); font-weight: 800; margin-bottom: 8px; }
+        .dashboard-heading p { font-size: 12px; color: #627387; line-height: 1.6; }
+        .refresh-button { background: var(--navy); border: 0; color: white; font: inherit; font-size: 12px; font-weight: 600; border-radius: 6px; padding: 12px 16px; cursor: pointer; }
+        .dashboard-status { margin-bottom: 18px; border: 1px solid #dbe5ef; background: #edf4fa; color: var(--navy); padding: 12px 16px; border-radius: 6px; font-size: 13px; line-height: 1.6; }
+        .dashboard-status[data-type="error"] { border-color: #f3d1d1; background: #fff1f1; color: var(--danger); }
+        .kpi-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin-bottom: 20px; }
+        .kpi-card, .dashboard-card { background: white; border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 4px 18px rgba(16,36,58,.04); }
+        .kpi-card { padding: 22px; border-top: 3px solid var(--navy); }
+        .kpi-card:nth-child(2) { border-top-color: #16865b; }
+        .kpi-card:nth-child(3) { border-top-color: var(--accent); }
+        .kpi-label { font-size: 12px; font-weight: 600; color: #53677a; }
+        .kpi-value { font-size: clamp(28px,4vw,38px); line-height: 1.3; font-weight: 800; color: var(--navy); margin: 10px 0 4px; }
+        .kpi-description { font-size: 11px; line-height: 1.6; color: #627387; }
+        .dashboard-card { padding: 22px; margin-bottom: 20px; min-width: 0; }
+        .dashboard-card h2 { font-size: 16px; color: var(--navy); margin-bottom: 6px; }
+        .card-description { font-size: 12px; color: #627387; line-height: 1.6; margin-bottom: 15px; }
+        .chart-wrap { position: relative; width: 100%; height: 270px; }
+        #chartNote { color: #627387; font-size: 13px; padding: 18px 0; }
+        .table-scroll { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 780px; }
+        th { background: var(--navy); color: white; text-align: left; padding: 13px 12px; font-weight: 600; white-space: nowrap; }
+        td { border-bottom: 1px solid var(--border); padding: 13px 12px; vertical-align: middle; }
+        tr:nth-child(even) td { background: #f7f9fb; }
+        .numeric { text-align: right; font-variant-numeric: tabular-nums; }
+        .total-cell { font-weight: 700; color: var(--navy); }
+        .empty-state { text-align: center; color: #627387; padding: 25px; }
+        .table-note { font-size: 11px; color: #627387; margin-top: 14px; line-height: 1.6; }
+        @media(max-width:720px) {
+            body.authenticated main { padding: 22px 12px; }
+            body.authenticated header { padding: 0 12px; }
+            .header-user { gap: 7px; font-size: 10px; }
+            .header-user span { max-width: 115px; }
+            .header-user button { padding: 8px; }
+            .kpi-grid { grid-template-columns: 1fr; gap: 10px; }
+            .kpi-card { padding: 16px; }
+            .dashboard-card { padding: 15px; }
         }
+
     </style>
 </head>
+
 <body>
 
 <header>
@@ -812,33 +453,14 @@
         </div>
     </div>
 
-    <div class="header-right">
-        <div class="header-label">SCV CUSTOMER SERVICE</div>
-
-        <div class="header-user" id="headerUser">
-            <span>Welcome, <strong id="headerUserName"></strong></span>
-
-            <button
-                type="button"
-                class="header-logout"
-                id="headerLogoutButton"
-            >
-                Sign Out
-            </button>
-        </div>
-    </div>
+    <div class="header-label">SCV CUSTOMER SERVICE</div>
+    <div class="header-user" id="headerUser" hidden><span id="headerUserName"></span><button id="headerLogoutButton" type="button">Sign Out</button></div>
 </header>
 
 <main>
-
-    <!-- ======================================
-         LOGIN LAYOUT
-    ======================================= -->
-
     <div class="login-layout" id="loginLayout">
 
         <section class="intro-panel">
-
             <div class="intro-tag">ECD | SCV</div>
 
             <div class="intro-content">
@@ -858,7 +480,6 @@
                 Eicher Commercial Vehicles<br>
                 Customer Service Management
             </div>
-
         </section>
 
         <section class="form-panel">
@@ -867,7 +488,6 @@
 
                 <div class="form-heading">
                     <h2>Welcome Back</h2>
-
                     <p>
                         Sign in to access your Early Care Dashboard.
                         Select your name and enter your PIN.
@@ -880,9 +500,7 @@
                         <label for="csmSelect">CSM Name</label>
 
                         <select id="csmSelect" required disabled>
-                            <option value="">
-                                Loading CSM directory...
-                            </option>
+                            <option value="">Loading CSM directory...</option>
                         </select>
                     </div>
 
@@ -915,7 +533,7 @@
                         SIGN IN
                     </button>
 
-                    <div id="message" class="message"></div>
+                    <div id="message" class="message" role="alert" aria-live="assertive"></div>
 
                 </form>
 
@@ -927,1490 +545,426 @@
             </div>
 
         </section>
-
     </div>
 
-
-    <!-- ======================================
-         AUTHENTICATED DASHBOARD
-    ======================================= -->
-
-    <section id="dashboardPanel">
-
-        <!-- Dashboard heading -->
-
+    <section id="dashboardPanel" hidden aria-label="CSM dashboard">
         <div class="dashboard-heading">
-
             <div>
                 <h1>Early Care Dashboard</h1>
-
-                <p>
-                    Vehicle portfolio and fuel-type distribution
-                    across your assigned Plants.
-                </p>
+                <p>CSM Portfolio Overview &nbsp; | &nbsp; <span id="lastUpdated">Data last updated: —</span></p>
             </div>
-
-            <div class="dashboard-actions">
-
-                <div class="last-updated">
-                    <div>Last Updated</div>
-                    <strong id="lastUpdated">Not loaded</strong>
-                </div>
-
-                <button
-                    type="button"
-                    class="refresh-button"
-                    id="refreshButton"
-                >
-                    ↻ Refresh Data
-                </button>
-
-            </div>
-
+            <button class="refresh-button" id="refreshButton" type="button" disabled>Refresh Data</button>
         </div>
-
-
-        <!-- Dashboard loading / error message -->
-
-        <div
-            id="dashboardStatus"
-            class="dashboard-status"
-            role="status"
-            aria-live="polite"
-        ></div>
-
-
-        <!-- ==================================
-             KPI CARDS
-        =================================== -->
-
-        <div class="kpi-grid">
-
-            <div class="kpi-card">
-
-                <div class="kpi-label">
-                    MY PORTFOLIO
-                </div>
-
-                <div
-                    class="kpi-value"
-                    id="portfolioKpi"
-                >
-                    —
-                </div>
-
-                <div class="kpi-description">
-                    Unique chassis across your assigned Plants
-                </div>
-
-            </div>
-
-
-            <div class="kpi-card">
-
-                <div class="kpi-label">
-                    ASSIGNED PLANTS
-                </div>
-
-                <div
-                    class="kpi-value"
-                    id="plantsKpi"
-                >
-                    —
-                </div>
-
-                <div class="kpi-description">
-                    Total Plants mapped to your CSM account
-                </div>
-
-            </div>
-
-
-            <div class="kpi-card">
-
-                <div class="kpi-label">
-                    PAN INDIA
-                </div>
-
-                <div
-                    class="kpi-value"
-                    id="panIndiaKpi"
-                >
-                    —
-                </div>
-
-                <div class="kpi-description">
-                    Total unique chassis across India
-                </div>
-
-            </div>
-
+        <div id="dashboardStatus" class="dashboard-status" role="status" aria-live="polite" hidden></div>
+        <div class="kpi-grid" aria-label="Key performance indicators">
+            <article class="kpi-card"><div class="kpi-label">My Portfolio – Unique Chassis</div><div class="kpi-value" id="portfolioKpi">—</div><div class="kpi-description">Distinct chassis across your assigned Plants</div></article>
+            <article class="kpi-card"><div class="kpi-label">Assigned Plants</div><div class="kpi-value" id="plantsKpi">—</div><div class="kpi-description">Plants mapped to your CSM profile</div></article>
+            <article class="kpi-card"><div class="kpi-label">PAN India – Unique Chassis</div><div class="kpi-value" id="panIndiaKpi">—</div><div class="kpi-description">National aggregate across all fuel types</div></article>
         </div>
-
-
-        <!-- ==================================
-             PLANT-WISE FUEL CHART
-        =================================== -->
-
-        <div class="content-card">
-
-            <div class="card-heading">
-
-                <div>
-                    <h2>Plant-wise Fuel Distribution</h2>
-
-                    <p>
-                        Unique chassis count by Plant and fuel type
-                    </p>
-                </div>
-
-            </div>
-
-            <div class="chart-container">
-
-                <canvas
-                    id="plantChart"
-                    aria-label="Grouped horizontal bar chart showing DSL, EV and CNG unique chassis counts by Plant"
-                    role="img"
-                ></canvas>
-
-            </div>
-
-        </div>
-
-
-        <!-- ==================================
-             PLANT-WISE DATA TABLE
-        =================================== -->
-
-        <div class="content-card">
-
-            <div class="card-heading">
-
-                <div>
-                    <h2>Plant-wise Portfolio Details</h2>
-
-                    <p>
-                        Fuel-wise unique chassis and contribution
-                        to the PAN India portfolio
-                    </p>
-                </div>
-
-            </div>
-
-            <div class="table-wrapper">
-
-                <table class="plant-table">
-
-                    <thead>
-
-                        <tr>
-                            <th>Plant</th>
-                            <th>Dealer</th>
-                            <th>Location</th>
-
-                            <th class="numeric">DSL</th>
-                            <th class="numeric">EV</th>
-                            <th class="numeric">CNG</th>
-
-                            <th class="numeric">
-                                Total Unique Chassis
-                            </th>
-
-                            <th class="numeric">
-                                PAN India Contribution
-                            </th>
-                        </tr>
-
-                    </thead>
-
-                    <tbody id="plantTableBody">
-
-                        <tr>
-                            <td colspan="8" class="table-empty">
-                                Dashboard data will appear here.
-                            </td>
-                        </tr>
-
-                    </tbody>
-
+        <section class="dashboard-card">
+            <h2>Plant-wise Chassis Distribution</h2>
+            <p class="card-description">Unique chassis by fuel type across your assigned Plants.</p>
+            <div class="chart-wrap"><canvas id="plantChart" role="img" aria-label="Horizontal bar chart of unique DSL, EV and CNG chassis per assigned Plant" hidden></canvas><p id="chartNote" hidden></p></div>
+        </section>
+        <section class="dashboard-card">
+            <h2>Plant-wise Portfolio Summary</h2>
+            <p class="card-description">Dealer and location-wise vehicle distribution.</p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable Plant summary table">
+                <table>
+                    <thead><tr><th scope="col">Plant</th><th scope="col">Dealer</th><th scope="col">Location</th><th scope="col" class="numeric">DSL</th><th scope="col" class="numeric">EV</th><th scope="col" class="numeric">CNG</th><th scope="col" class="numeric">Total Unique Chassis</th><th scope="col" class="numeric">PAN India Contribution</th></tr></thead>
+                    <tbody id="plantTableBody"><tr><td colspan="8" class="empty-state">No data loaded.</td></tr></tbody>
                 </table>
-
             </div>
-
-        </div>
-
+            <p class="table-note">Total Unique Chassis counts distinct chassis across fuel types. PAN India Contribution = Plant unique chassis / national unique chassis × 100. Portfolio counts are deduplicated across assigned Plants.</p>
+        </section>
     </section>
 
 </main>
-
 
 <footer>
     ECD – Early Care Dashboard | SCV Customer Service
 </footer>
 
-
-<!-- Chart.js library -->
-
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <script type="module">
+// The project URL and public browser key are copied from the original file.
+const SUPABASE_URL =
+        "https://qotslviyjckukyofsldv.supabase.co";
 
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+    const SUPABASE_PUBLISHABLE_KEY =
+        "sb_publishable_PSg1xasGsSsK_JgNZEgQxg_Sy4PT8jO";
 
+const $ = id => document.getElementById(id);
+const ui = Object.fromEntries([
+    'loginLayout','loginForm','csmSelect','pinInput','loginButton','message',
+    'dashboardPanel','headerUser','headerUserName','headerLogoutButton',
+    'dashboardStatus','refreshButton','lastUpdated','portfolioKpi','plantsKpi',
+    'panIndiaKpi','plantChart','chartNote','plantTableBody'
+].map(id => [id,$(id)]));
+let supabase;
+let activeUserId = null;
+let generation = 0;
+let busy = false;
+let signingIn = false;
+let signingOut = false;
+let directoryReady = false;
+let chart = null;
+const number = n => Number(n).toLocaleString('en-IN');
+const FUEL_TYPES = ['DSL','EV','CNG'];
 
-// ============================================================
-// 1. SUPABASE CONFIGURATION
-// ============================================================
-
-const SUPABASE_URL = "https://qotslviyjckukyofsldv.supabase.co";
-
-const SUPABASE_PUBLISHABLE_KEY =
-    "PASTE_YOUR_EXISTING_PUBLISHABLE_KEY_HERE";
-
-const supabase = createClient(
-    SUPABASE_URL,
-    SUPABASE_PUBLISHABLE_KEY
-);
-
-
-// ============================================================
-// 2. DOM ELEMENT REFERENCES
-// ============================================================
-
-const loginLayout = document.getElementById("loginLayout");
-const dashboardPanel = document.getElementById("dashboardPanel");
-
-const headerUser = document.getElementById("headerUser");
-const headerUserName = document.getElementById("headerUserName");
-const headerLogoutButton = document.getElementById("headerLogoutButton");
-
-const dashboardStatus = document.getElementById("dashboardStatus");
-const refreshButton = document.getElementById("refreshButton");
-const lastUpdated = document.getElementById("lastUpdated");
-
-const portfolioKpi = document.getElementById("portfolioKpi");
-const plantsKpi = document.getElementById("plantsKpi");
-const panIndiaKpi = document.getElementById("panIndiaKpi");
-
-const plantChartCanvas = document.getElementById("plantChart");
-const plantTableBody = document.getElementById("plantTableBody");
-
-
-// ============================================================
-// 3. APPLICATION STATE
-// ============================================================
-
-let currentCsmName = "";
-let plantChartInstance = null;
-let dashboardLoading = false;
-
-
-// ============================================================
-// 4. COMMON HELPER FUNCTIONS
-// ============================================================
-
-function formatNumber(value) {
-
-    return Number(value || 0).toLocaleString("en-IN");
-
+function showMessage(text, type = 'error') {
+    ui.message.textContent = text;
+    ui.message.className = 'message ' + type;
 }
-
-
-function formatPercentage(value) {
-
-    return Number(value || 0).toFixed(2) + "%";
-
+function clearMessage() {
+    ui.message.textContent = '';
+    ui.message.className = 'message';
 }
-
-
-function showDashboardStatus(message, type = "info") {
-
-    if (!dashboardStatus) return;
-
-    dashboardStatus.textContent = message;
-
-    dashboardStatus.className = "dashboard-status";
-
-    if (type === "error") {
-        dashboardStatus.classList.add("error");
-    }
-
-    if (type === "success") {
-        dashboardStatus.classList.add("success");
-    }
-
+function status(text, type = 'info') {
+    ui.dashboardStatus.textContent = text;
+    ui.dashboardStatus.dataset.type = type;
+    ui.dashboardStatus.hidden = !text;
 }
-
-
-function hideDashboardStatus() {
-
-    if (!dashboardStatus) return;
-
-    dashboardStatus.textContent = "";
-
-    dashboardStatus.className = "dashboard-status";
-
+function setBusy(value) {
+    busy = value;
+    ui.refreshButton.disabled = value || signingOut || !activeUserId;
+    ui.refreshButton.textContent = value ? 'Refreshing…' : 'Refresh Data';
+    ui.dashboardPanel.setAttribute('aria-busy', String(value));
 }
-
-
-function setDashboardLoading(isLoading) {
-
-    dashboardLoading = isLoading;
-
-    if (refreshButton) {
-
-        refreshButton.disabled = isLoading;
-
-        refreshButton.textContent = isLoading
-            ? "Refreshing..."
-            : "Refresh Data";
-
-    }
-
+function destroyChart() {
+    if (chart) { chart.destroy(); chart = null; }
+    ui.plantChart.hidden = true;
+    ui.chartNote.hidden = true;
+    ui.chartNote.textContent = '';
 }
-
-
-function showDashboard() {
-
-    if (loginLayout) {
-        loginLayout.style.display = "none";
-    }
-
-    if (dashboardPanel) {
-        dashboardPanel.style.display = "block";
-    }
-
-    if (headerUser) {
-        headerUser.style.display = "flex";
-    }
-
-    document.body.classList.add("authenticated");
-
+function clearDashboard() {
+    destroyChart();
+    for (const item of [ui.portfolioKpi,ui.plantsKpi,ui.panIndiaKpi]) item.textContent = '—';
+    ui.lastUpdated.textContent = 'Data last updated: —';
+    ui.plantTableBody.replaceChildren();
+    const row = ui.plantTableBody.insertRow();
+    const cell = row.insertCell();
+    cell.colSpan = 8;
+    cell.className = 'empty-state';
+    cell.textContent = 'No data loaded.';
+    status('');
 }
-
-
 function showLogin() {
-
-    if (dashboardPanel) {
-        dashboardPanel.style.display = "none";
-    }
-
-    if (loginLayout) {
-        loginLayout.style.display = "";
-    }
-
-    if (headerUser) {
-        headerUser.style.display = "none";
-    }
-
-    document.body.classList.remove("authenticated");
-
-    currentCsmName = "";
-
-    destroyPlantChart();
-
+    ++generation; // Invalidate any request still running for the previous session.
+    activeUserId = null;
+    ui.dashboardPanel.hidden = true;
+    ui.headerUser.hidden = true;
+    ui.headerUserName.textContent = '';
+    ui.loginLayout.hidden = false;
+    document.body.classList.remove('authenticated');
+    ui.pinInput.value = '';
+    clearDashboard();
+    setBusy(false);
+    ui.loginButton.disabled = !directoryReady || signingIn;
+}
+function showDashboard(userId, name) {
+    ++generation;
+    activeUserId = userId;
+    clearDashboard();
+    setBusy(false);
+    ui.headerUserName.textContent = name;
+    ui.loginLayout.hidden = true;
+    ui.dashboardPanel.hidden = false;
+    ui.headerUser.hidden = false;
+    document.body.classList.add('authenticated');
 }
 
-
-function destroyPlantChart() {
-
-    if (plantChartInstance) {
-
-        plantChartInstance.destroy();
-
-        plantChartInstance = null;
-
-    }
-
-}
-
-
-// ============================================================
-// 5. FETCH ALL PAGINATED VEHICLE RECORDS
-// ============================================================
-
-async function fetchAllVehicleRecords() {
-
-    const pageSize = 1000;
-
-    let allRecords = [];
-
-    let from = 0;
-
-    while (true) {
-
-        const to = from + pageSize - 1;
-
-        const { data, error } = await supabase
-            .from("ecd_vehicles")
-            .select("id, chassis, plant, fuel_type")
-            .order("id", { ascending: true })
-            .range(from, to);
-
-        if (error) {
-
-            throw new Error(
-                "Unable to fetch vehicle records: " + error.message
-            );
-
-        }
-
-        if (!data || data.length === 0) {
-            break;
-        }
-
-        allRecords = allRecords.concat(data);
-
-        if (data.length < pageSize) {
-            break;
-        }
-
-        from += pageSize;
-
-    }
-
-    return allRecords;
-
-}
-
-
-// ============================================================
-// 6. FETCH ASSIGNED PLANT MAPPING
-// ============================================================
-
-async function fetchAssignedPlants() {
-
-    const { data, error } = await supabase
-        .from("plant_mapping")
-        .select("plant, scode, dealer, location, region")
-        .order("plant", { ascending: true });
-
-    if (error) {
-
-        throw new Error(
-            "Unable to fetch assigned Plants: " + error.message
-        );
-
-    }
-
-    return data || [];
-
-}
-
-
-// ============================================================
-// 7. FETCH PAN INDIA AGGREGATE
-// ============================================================
-
-async function fetchPanIndiaSummary() {
-
-    const { data, error } = await supabase
-        .from("pan_india_summary")
-        .select("unique_chassis_count, last_updated")
-        .eq("id", 1)
-        .single();
-
-    if (error) {
-
-        throw new Error(
-            "Unable to fetch PAN India summary: " + error.message
-        );
-
-    }
-
-    return data;
-
-}
-
-
-// ============================================================
-// 8. PROCESS PLANT-WISE VEHICLE DATA
-// ============================================================
-
-function processDashboardData(
-    assignedPlants,
-    vehicleRecords,
-    panIndiaSummary
-) {
-
-    // --------------------------------------------------------
-    // Create a Set of assigned Plant codes.
-    // This is an additional client-side filter.
-    // Supabase RLS remains the actual security boundary.
-    // --------------------------------------------------------
-
-    const assignedPlantCodes = new Set(
-        assignedPlants.map(item => item.plant)
-    );
-
-
-    // --------------------------------------------------------
-    // Create an empty data structure for every assigned Plant.
-    // --------------------------------------------------------
-
-    const plantDataMap = new Map();
-
-    assignedPlants.forEach(plant => {
-
-        plantDataMap.set(plant.plant, {
-
-            plant: plant.plant,
-
-            scode: plant.scode || "",
-
-            dealer: plant.dealer || "",
-
-            location: plant.location || "",
-
-            region: plant.region || "",
-
-            DSL: new Set(),
-
-            EV: new Set(),
-
-            CNG: new Set(),
-
-            allChassis: new Set()
-
-        });
-
-    });
-
-
-    // --------------------------------------------------------
-    // Portfolio-level unique chassis Set.
-    // --------------------------------------------------------
-
-    const portfolioChassis = new Set();
-
-
-    // --------------------------------------------------------
-    // Process vehicle records.
-    // --------------------------------------------------------
-
-    vehicleRecords.forEach(record => {
-
-        // Ignore records outside the assigned Plant list.
-
-        if (!assignedPlantCodes.has(record.plant)) {
-            return;
-        }
-
-        const plantData = plantDataMap.get(record.plant);
-
-        if (!plantData) {
-            return;
-        }
-
-        const chassis = String(record.chassis || "").trim();
-
-        const fuelType = String(record.fuel_type || "")
-            .trim()
-            .toUpperCase();
-
-        if (!chassis) {
-            return;
-        }
-
-        if (
-            fuelType !== "DSL" &&
-            fuelType !== "EV" &&
-            fuelType !== "CNG"
-        ) {
-            return;
-        }
-
-        // Fuel-wise unique chassis count.
-
-        plantData[fuelType].add(chassis);
-
-        // Plant-wise unique chassis count across all fuel types.
-
-        plantData.allChassis.add(chassis);
-
-        // Portfolio unique chassis count across assigned Plants.
-
-        portfolioChassis.add(chassis);
-
-    });
-
-
-    // --------------------------------------------------------
-    // Convert Sets into numerical values.
-    // --------------------------------------------------------
-
-    const panIndiaCount = Number(
-        panIndiaSummary.unique_chassis_count || 0
-    );
-
-
-    const plantRows = assignedPlants.map(plant => {
-
-        const item = plantDataMap.get(plant.plant);
-
-        const dslCount = item.DSL.size;
-
-        const evCount = item.EV.size;
-
-        const cngCount = item.CNG.size;
-
-        const totalUnique = item.allChassis.size;
-
-        const contribution = panIndiaCount > 0
-            ? (totalUnique / panIndiaCount) * 100
-            : 0;
-
-
-        return {
-
-            plant: item.plant,
-
-            scode: item.scode,
-
-            dealer: item.dealer,
-
-            location: item.location,
-
-            DSL: dslCount,
-
-            EV: evCount,
-
-            CNG: cngCount,
-
-            totalUnique: totalUnique,
-
-            contribution: contribution
-
-        };
-
-    });
-
-
-    return {
-
-        plantRows: plantRows,
-
-        portfolioUnique: portfolioChassis.size,
-
-        assignedPlantCount: assignedPlants.length,
-
-        panIndiaUnique: panIndiaCount,
-
-        panIndiaLastUpdated: panIndiaSummary.last_updated
-
-    };
-
-}
-
-
-// ============================================================
-// 9. UPDATE KPI CARDS
-// ============================================================
-
-function updateKpis(dashboardData) {
-
-    portfolioKpi.textContent = formatNumber(
-        dashboardData.portfolioUnique
-    );
-
-    plantsKpi.textContent = formatNumber(
-        dashboardData.assignedPlantCount
-    );
-
-    panIndiaKpi.textContent = formatNumber(
-        dashboardData.panIndiaUnique
-    );
-
-}
-
-
-// ============================================================
-// 10. RENDER PLANT-WISE TABLE
-// ============================================================
-
-function renderPlantTable(plantRows) {
-
-    plantTableBody.innerHTML = "";
-
-
-    if (!plantRows || plantRows.length === 0) {
-
-        plantTableBody.innerHTML = `
-            <tr>
-                <td colspan="8" class="empty-state">
-                    No Plant data available.
-                </td>
-            </tr>
-        `;
-
-        return;
-
-    }
-
-
-    plantRows.forEach(row => {
-
-        const tr = document.createElement("tr");
-
-
-        const values = [
-
-            row.plant,
-
-            row.dealer,
-
-            row.location,
-
-            formatNumber(row.DSL),
-
-            formatNumber(row.EV),
-
-            formatNumber(row.CNG),
-
-            formatNumber(row.totalUnique),
-
-            formatPercentage(row.contribution)
-
-        ];
-
-
-        values.forEach((value, index) => {
-
-            const td = document.createElement("td");
-
-            td.textContent = value;
-
-            if (index === 6) {
-                td.classList.add("total-cell");
-            }
-
-            if (index === 7) {
-                td.classList.add("contribution-cell");
-            }
-
-            tr.appendChild(td);
-
-        });
-
-
-        plantTableBody.appendChild(tr);
-
-    });
-
-}
-
-
-// ============================================================
-// 11. RENDER GROUPED HORIZONTAL BAR CHART
-// ============================================================
-
-function renderPlantChart(plantRows) {
-
-    destroyPlantChart();
-
-
-    if (!plantChartCanvas) {
-        return;
-    }
-
-
-    const labels = plantRows.map(row => row.plant);
-
-
-    const dslValues = plantRows.map(row => row.DSL);
-
-    const evValues = plantRows.map(row => row.EV);
-
-    const cngValues = plantRows.map(row => row.CNG);
-
-
-    // Adjust chart height according to the number of Plants.
-
-    const chartContainer = plantChartCanvas.parentElement;
-
-    if (chartContainer) {
-
-        chartContainer.style.height =
-            Math.max(300, plantRows.length * 42) + "px";
-
-    }
-
-
-    const ctx = plantChartCanvas.getContext("2d");
-
-
-    plantChartInstance = new Chart(ctx, {
-
-        type: "bar",
-
-        data: {
-
-            labels: labels,
-
-            datasets: [
-
-                {
-
-                    label: "DSL",
-
-                    data: dslValues,
-
-                    backgroundColor: "#2563eb",
-
-                    borderRadius: 3
-
-                },
-
-                {
-
-                    label: "EV",
-
-                    data: evValues,
-
-                    backgroundColor: "#16a34a",
-
-                    borderRadius: 3
-
-                },
-
-                {
-
-                    label: "CNG",
-
-                    data: cngValues,
-
-                    backgroundColor: "#f59e0b",
-
-                    borderRadius: 3
-
-                }
-
-            ]
-
-        },
-
-
-        options: {
-
-            indexAxis: "y",
-
-            responsive: true,
-
-            maintainAspectRatio: false,
-
-            interaction: {
-
-                mode: "index",
-
-                intersect: false
-
-            },
-
-            plugins: {
-
-                legend: {
-
-                    position: "top",
-
-                    labels: {
-
-                        usePointStyle: true,
-
-                        padding: 18
-
-                    }
-
-                },
-
-                tooltip: {
-
-                    callbacks: {
-
-                        label: function(context) {
-
-                            return (
-                                context.dataset.label +
-                                ": " +
-                                formatNumber(context.raw)
-                            );
-
-                        }
-
-                    }
-
-                }
-
-            },
-
-
-            scales: {
-
-                x: {
-
-                    beginAtZero: true,
-
-                    ticks: {
-
-                        precision: 0
-
-                    },
-
-                    title: {
-
-                        display: true,
-
-                        text: "Unique Chassis Count"
-
-                    }
-
-                },
-
-
-                y: {
-
-                    ticks: {
-
-                        autoSkip: false
-
-                    }
-
-                }
-
-            }
-
-        }
-
-    });
-
-}
-
-
-// ============================================================
-// 12. UPDATE LAST REFRESH INFORMATION
-// ============================================================
-
-function updateLastUpdated(timestamp) {
-
-    if (!lastUpdated) {
-        return;
-    }
-
-
-    if (timestamp) {
-
-        const date = new Date(timestamp);
-
-        if (!Number.isNaN(date.getTime())) {
-
-            lastUpdated.textContent =
-                "Data Last Updated: " +
-                date.toLocaleString("en-IN", {
-                    day: "2-digit",
-                    month: "short",
-                    year: "numeric",
-                    hour: "2-digit",
-                    minute: "2-digit"
-                });
-
-            return;
-
-        }
-
-    }
-
-
-    lastUpdated.textContent =
-        "Dashboard Refreshed: " +
-        new Date().toLocaleString("en-IN");
-
-}
-
-
-// ============================================================
-// 13. LOAD AND REFRESH DASHBOARD
-// ============================================================
-
-async function loadDashboard() {
-
-    if (dashboardLoading) {
-        return;
-    }
-
-
-    setDashboardLoading(true);
-
-    showDashboardStatus(
-        "Loading dashboard data. Please wait..."
-    );
-
-
-    try {
-
-        // Fetch all three data sources.
-
-        const [
-            assignedPlants,
-            vehicleRecords,
-            panIndiaSummary
-        ] = await Promise.all([
-
-            fetchAssignedPlants(),
-
-            fetchAllVehicleRecords(),
-
-            fetchPanIndiaSummary()
-
-        ]);
-
-
-        // Process the retrieved data.
-
-        const dashboardData = processDashboardData(
-
-            assignedPlants,
-
-            vehicleRecords,
-
-            panIndiaSummary
-
-        );
-
-
-        // Update dashboard components.
-
-        updateKpis(dashboardData);
-
-        renderPlantTable(dashboardData.plantRows);
-
-        renderPlantChart(dashboardData.plantRows);
-
-        updateLastUpdated(dashboardData.panIndiaLastUpdated);
-
-
-        hideDashboardStatus();
-
-
-    } catch (error) {
-
-        console.error("Dashboard loading error:", error);
-
-
-        showDashboardStatus(
-
-            "Dashboard could not be loaded. " + error.message,
-
-            "error"
-
-        );
-
-
-    } finally {
-
-        setDashboardLoading(false);
-
-    }
-
-}
-
-
-// ============================================================
-// END OF PART 3
-// PART 4 WILL CONTINUE WITH LOGIN, LOGOUT,
-// SESSION RESTORATION AND INITIALISATION.
-// ============================================================
-    // ============================================================
-// 14. LOAD CSM DIRECTORY
-// ============================================================
-
+// Preserve the original, previously working directory endpoint and request headers.
 async function loadCSMDirectory() {
-
+    directoryReady = false;
+    ui.csmSelect.disabled = true;
+    ui.loginButton.disabled = true;
     try {
-
-        const response = await fetch(
-            `${SUPABASE_URL}/functions/v1/swift-api`,
-            {
-                method: "GET",
-                headers: {
-                    "apikey": SUPABASE_PUBLISHABLE_KEY,
-                    "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
-                }
+        const response = await fetch(`${SUPABASE_URL}/functions/v1/swift-api`, {
+            method: 'GET',
+            headers: {
+                apikey: SUPABASE_PUBLISHABLE_KEY,
+                Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
             }
-        );
-
+        });
         const result = await response.json();
-
-        if (!response.ok || !result.success) {
-            throw new Error(
-                result.error || "Unable to load CSM directory."
-            );
+        if (!response.ok || !result.success || !Array.isArray(result.csms)) {
+            throw new Error(`CSM directory unavailable (HTTP ${response.status}).`);
         }
-
-        if (!Array.isArray(result.csms)) {
-            throw new Error(
-                "Unexpected CSM directory response format."
-            );
+        ui.csmSelect.replaceChildren(new Option('Select your name', ''));
+        for (const csm of result.csms) {
+            if (csm.id && csm.csm_name) ui.csmSelect.add(new Option(csm.csm_name,csm.id));
         }
-
-        csmSelect.innerHTML =
-            '<option value="">Select your name</option>';
-
-        result.csms.forEach(csm => {
-
-            const option = document.createElement("option");
-
-            option.value = csm.id;
-            option.textContent = csm.csm_name;
-
-            csmSelect.appendChild(option);
-
-        });
-
-        // Enable the dropdown and login button only after
-        // successful directory loading.
-
-        csmSelect.disabled = false;
-        loginButton.disabled = false;
-
-        message.textContent = "";
-        message.className = "message";
-
+        if (ui.csmSelect.options.length === 1) throw new Error('No active CSMs found.');
+        directoryReady = true;
+        clearMessage();
     } catch (error) {
-
-        console.error("Directory loading failed:", error);
-
-        csmSelect.innerHTML =
-            '<option value="">Unable to load CSM directory</option>';
-
-        csmSelect.disabled = true;
-        loginButton.disabled = true;
-
-        showMessage(
-            "Unable to load CSM directory: " + error.message,
-            "error"
-        );
-
-    }
-
-}
-
-
-// ============================================================
-// 15. HANDLE LOGIN
-// ============================================================
-
-// ============================================================
-// 15. HANDLE LOGIN
-// ============================================================
-
-const loginForm = document.getElementById("loginForm");
-
-loginForm.addEventListener("submit", async function(event) {
-
-    event.preventDefault();
-
-    const csmSelect = document.getElementById("csmSelect");
-    const pinInput = document.getElementById("pinInput");
-    const loginButton = document.getElementById("loginButton");
-    const message = document.getElementById("message");
-
-    const csmId = csmSelect.value;
-    const pin = pinInput.value.trim();
-
-    message.textContent = "";
-
-    if (!csmId) {
-        message.textContent = "Please select your CSM name.";
-        return;
-    }
-
-    if (!/^[0-9]{6}$/.test(pin)) {
-        message.textContent = "Please enter a valid six-digit PIN.";
-        return;
-    }
-
-    loginButton.disabled = true;
-    loginButton.textContent = "AUTHENTICATING...";
-
-    try {
-
-        // Use the original working Supabase Edge Function flow.
-
-        const { data, error } = await supabase.functions.invoke(
-            "csm-auth",
-            {
-                body: {
-                    action: "login",
-                    csm_id: csmId,
-                    pin: pin
-                }
-            }
-        );
-
-        if (error) {
-            console.error("Authentication function error:", error);
-            throw new Error("Unable to authenticate. Please try again.");
-        }
-
-        if (!data || !data.success || !data.session) {
-            throw new Error(
-                data?.error || "Invalid name or PIN."
-            );
-        }
-
-        // Establish authenticated Supabase session.
-
-        const { error: sessionError } =
-            await supabase.auth.setSession({
-
-                access_token: data.session.access_token,
-
-                refresh_token: data.session.refresh_token
-
-            });
-
-        if (sessionError) {
-            throw new Error(
-                "Unable to establish a secure session."
-            );
-        }
-
-        // Use the CSM name returned by the authentication function.
-
-        currentCsmName = data.csm.name;
-
-        headerUserName.textContent = currentCsmName;
-
-        // Clear PIN.
-
-        pinInput.value = "";
-
-        // Display dashboard.
-
-        showDashboard();
-
-        // Load dashboard data.
-
-        await loadDashboard();
-
-    } catch (error) {
-
-    console.error("LOGIN FAILURE:", error);
-
-    let errorDetails = error.message || "Unknown login error";
-
-    // Capture additional details returned by Supabase.
-
-    if (error.context) {
-
-        try {
-
-            const responseBody = await error.context.json();
-
-            console.error("SUPABASE RESPONSE:", responseBody);
-
-            errorDetails =
-                responseBody.error ||
-                responseBody.message ||
-                errorDetails;
-
-        } catch (e) {
-
-            console.error("Could not read response details:", e);
-
-        }
-
-    }
-
-    // Keep PIN temporarily so you don't need to re-enter it
-    // while diagnosing the issue.
-
-    message.textContent = "Login Error: " + errorDetails;
-
-    message.style.color = "#dc2626";
-
-} finally {
-
-        loginButton.disabled = false;
-        loginButton.textContent = "Login";
-
-    }
-
-});
-
-// ============================================================
-// 16. HANDLE LOGOUT
-// ============================================================
-
-headerLogoutButton.addEventListener("click", async function() {
-
-    headerLogoutButton.disabled = true;
-
-    headerLogoutButton.textContent = "Logging out...";
-
-
-    try {
-
-        await supabase.auth.signOut({
-
-            scope: "local"
-
-        });
-
-
-    } catch (error) {
-
-        console.error("Logout error:", error);
-
+        ui.csmSelect.replaceChildren(new Option('Unable to load CSM directory',''));
+        showMessage(`${error.message || 'Unable to connect to the CSM directory.'} Refresh the page to retry.`);
     } finally {
-
-        showLogin();
-
-        headerLogoutButton.disabled = false;
-
-        headerLogoutButton.textContent = "Logout";
-
-        document.getElementById("pinInput").value = "";
-
-        document.getElementById("message").textContent = "";
-
+        ui.csmSelect.disabled = !directoryReady;
+        ui.loginButton.disabled = !directoryReady || signingIn;
     }
+}
 
-});
-
-
-// ============================================================
-// 17. RESTORE EXISTING SESSION
-// ============================================================
-
-async function checkExistingSession() {
-
+// Read only the authenticated CSM's own mappings and vehicles, as enforced by RLS.
+async function fetchAssignedPlants() {
+    const {data,error} = await supabase.from('plant_mapping')
+        .select('plant,scode,dealer,location,region').order('plant',{ascending:true});
+    if (error) throw new Error('Plant mapping: ' + error.message);
+    return data || [];
+}
+async function fetchVehicles(plantCodes, stillCurrent) {
+    if (!plantCodes.length) return [];
+    const records = [];
+    // Keyset pagination with deterministic ordering; continue until an empty page
+    // even if the server applies a lower-than-requested row limit.
+    let lastId = null;
+    while (stillCurrent()) {
+        let query = supabase.from('ecd_vehicles').select('id,chassis,plant,fuel_type')
+            .in('plant',plantCodes).order('id',{ascending:true}).limit(1000);
+        if (lastId !== null) query = query.gt('id',lastId);
+        const {data,error} = await query;
+        if (!stillCurrent()) return [];
+        if (error) throw new Error('Vehicle records: ' + error.message);
+        if (!data || !data.length) break;
+        const nextId = data[data.length-1].id;
+        if (nextId == null || String(nextId) === String(lastId)) throw new Error('Vehicle pagination did not advance.');
+        records.push(...data);
+        lastId = nextId;
+    }
+    return records;
+}
+async function fetchPanIndia() {
+    const {data,error} = await supabase.from('pan_india_summary')
+        .select('unique_chassis_count,last_updated').eq('id',1).single();
+    if (error) throw new Error('PAN India summary: ' + error.message);
+    if (!data || data.unique_chassis_count == null || !Number.isSafeInteger(Number(data.unique_chassis_count)) || Number(data.unique_chassis_count)<0) {
+        throw new Error('PAN India unique chassis count is unavailable or invalid.');
+    }
+    return data;
+}
+function calculateDashboard(plants,vehicles,summary) {
+    const byPlant = new Map(plants.map(p => [p.plant,{
+        ...p, all:new Set(), DSL:new Set(), EV:new Set(), CNG:new Set()
+    }]));
+    const portfolio = new Set();
+    for (const vehicle of vehicles) {
+        const plant = byPlant.get(vehicle.plant);
+        const chassis = String(vehicle.chassis ?? '').trim();
+        const fuel = String(vehicle.fuel_type ?? '').trim().toUpperCase();
+        if (!plant || !chassis || !FUEL_TYPES.includes(fuel)) continue;
+        plant[fuel].add(chassis);
+        plant.all.add(chassis);
+        portfolio.add(chassis);
+    }
+    const pan = Number(summary.unique_chassis_count);
+    return {
+        portfolio:portfolio.size, plants:byPlant.size, pan, timestamp:summary.last_updated,
+        rows:[...byPlant.values()].map(p => ({
+            plant:p.plant, dealer:p.dealer, location:p.location,
+            DSL:p.DSL.size, EV:p.EV.size, CNG:p.CNG.size, total:p.all.size,
+            contribution:pan>0 ? p.all.size/pan*100 : null
+        }))
+    };
+}
+function renderTable(rows) {
+    ui.plantTableBody.replaceChildren();
+    if (!rows.length) {
+        const cell = ui.plantTableBody.insertRow().insertCell();
+        cell.colSpan = 8; cell.className='empty-state'; cell.textContent='No Plants assigned to this CSM.';
+        return;
+    }
+    for (const p of rows) {
+        const tr=ui.plantTableBody.insertRow();
+        const values=[p.plant,p.dealer||'—',p.location||'—',number(p.DSL),number(p.EV),number(p.CNG),number(p.total),p.contribution===null?'—':p.contribution.toFixed(2)+'%'];
+        values.forEach((v,i)=>{
+            const cell=tr.insertCell(); cell.textContent=v;
+            if(i>=3) cell.classList.add('numeric');
+            if(i===6) cell.classList.add('total-cell');
+        });
+    }
+}
+function renderChart(rows) {
+    destroyChart();
+    if (!rows.length || typeof window.Chart !== 'function') {
+        ui.chartNote.textContent = rows.length ? 'Chart library unavailable. The complete data is available in the table below.' : 'No assigned Plants to display.';
+        ui.chartNote.hidden=false;
+        return;
+    }
+    ui.plantChart.hidden=false;
+    ui.plantChart.parentElement.style.height=Math.max(270,rows.length*54+75)+'px';
     try {
+        chart=new window.Chart(ui.plantChart,{
+            type:'bar',
+            data:{labels:rows.map(p=>p.plant),datasets:FUEL_TYPES.map((fuel,i)=>({
+                label:fuel,data:rows.map(p=>p[fuel]),backgroundColor:['#275b91','#16865b','#e7a928'][i],borderRadius:3
+            }))},
+            options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+                plugins:{legend:{position:'top',labels:{usePointStyle:true,padding:18}},tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}: ${number(ctx.raw)}`}}},
+                scales:{x:{beginAtZero:true,ticks:{precision:0},title:{display:true,text:'Unique Chassis Count'}},y:{ticks:{autoSkip:false}}}}
+        });
+    } catch {
+        destroyChart();
+        ui.chartNote.textContent='Chart could not be displayed. Refer to the table below.';
+        ui.chartNote.hidden=false;
+    }
+}
+function renderDashboard(data) {
+    ui.portfolioKpi.textContent=number(data.portfolio);
+    ui.plantsKpi.textContent=number(data.plants);
+    ui.panIndiaKpi.textContent=number(data.pan);
+    const date=data.timestamp ? new Date(data.timestamp) : null;
+    ui.lastUpdated.textContent='Data last updated: '+(date && !Number.isNaN(date.getTime()) ? date.toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})+' IST' : 'Unavailable');
+    renderTable(data.rows);
+    renderChart(data.rows);
+}
+async function loadDashboard() {
+    if (busy || !activeUserId || signingOut) return;
+    const ticket=generation;
+    const userId=activeUserId;
+    const current=()=>ticket===generation && activeUserId===userId;
+    setBusy(true);
+    status('Loading dashboard data…');
+    try {
+        const {data,error}=await supabase.auth.getSession();
+        if (!current()) return;
+        if (error || data?.session?.user?.id!==userId) throw new Error('Session unavailable. Sign out and sign in again.');
+        const plants=await fetchAssignedPlants();
+        if (!current()) return;
+        const [vehicles,summary]=await Promise.all([fetchVehicles(plants.map(p=>p.plant),current),fetchPanIndia()]);
+        if (!current()) return;
+        renderDashboard(calculateDashboard(plants,vehicles,summary));
+        status('');
+    } catch(error) {
+        if (current()) { clearDashboard(); status('Dashboard could not be loaded. '+(error.message||'Please retry.'),'error'); }
+    } finally {
+        if (current()) setBusy(false);
+    }
+}
 
-        const { data, error } = await supabase.auth.getSession();
-
-
-        if (error) {
-            throw error;
+// Preserve the original working csm-auth invocation and nested session response.
+// Show errors visibly instead of writing into the hidden .message element.
+async function authErrorMessage(error) {
+    try {
+        const body=await error.context?.clone().json();
+        if (typeof body?.error==='string') return body.error;
+        if (typeof body?.message==='string') return body.message;
+    } catch { /* Response may not contain JSON. */ }
+    const code=error.context?.status;
+    if (code===429) return 'Too many login attempts. Please wait before retrying.';
+    return `Unable to authenticate${code ? ` (HTTP ${code})` : ''}. ${error.message||'Please try again.'}`;
+}
+ui.loginForm.addEventListener('submit', async event=>{
+    event.preventDefault();
+    if (!supabase || !directoryReady || signingIn || signingOut || activeUserId) return;
+    clearMessage();
+    const csmId=ui.csmSelect.value;
+    const pin=ui.pinInput.value.trim();
+    if (!csmId) { showMessage('Please select your CSM name.'); return; }
+    if (!/^[0-9]{6}$/.test(pin)) { showMessage('Please enter a valid six-digit PIN.'); return; }
+    signingIn=true;
+    ui.loginButton.disabled=true;
+    ui.csmSelect.disabled=true;
+    ui.pinInput.disabled=true;
+    ui.loginButton.textContent='AUTHENTICATING…';
+    let sessionEstablished=false;
+    try {
+        const {data,error}=await supabase.functions.invoke('csm-auth',{body:{action:'login',csm_id:csmId,pin}});
+        if (error) throw new Error(await authErrorMessage(error));
+        if (!data?.success || !data.session?.access_token || !data.session?.refresh_token) {
+            throw new Error(typeof data?.error==='string' ? data.error : 'Invalid name or PIN, or incomplete authentication response.');
         }
-
-
-        const session = data.session;
-
-
-        if (!session) {
-
-            showLogin();
-
-            return;
-
-        }
-
-
-        // Verify the authenticated CSM against csm_users.
-
-        const { data: csmData, error: csmError } = await supabase
-            .from("csm_users")
-            .select("csm_name")
-            .eq("auth_user_id", session.user.id)
-            .maybeSingle();
-
-
-        if (csmError) {
-            throw csmError;
-        }
-
-
-        if (!csmData) {
-
-            await supabase.auth.signOut({
-                scope: "local"
-            });
-
-            showLogin();
-
-            return;
-
-        }
-
-
-        currentCsmName = csmData.csm_name;
-
-        headerUserName.textContent = currentCsmName;
-
-
-        showDashboard();
-
-
+        const {data:sessionData,error:sessionError}=await supabase.auth.setSession({
+            access_token:data.session.access_token,refresh_token:data.session.refresh_token
+        });
+        if (sessionError || !sessionData?.session?.user?.id) throw new Error('Unable to establish a secure session. '+(sessionError?.message||''));
+        sessionEstablished=true;
+        const name=data.csm?.name || ui.csmSelect.options[ui.csmSelect.selectedIndex]?.textContent || 'CSM';
+        ui.pinInput.value='';
+        showDashboard(sessionData.session.user.id,name);
         await loadDashboard();
-
-
-    } catch (error) {
-
-        console.error("Session restoration error:", error);
-
+    } catch(error) {
+        if (sessionEstablished) { try { await supabase.auth.signOut({scope:'local'}); } catch {} }
         showLogin();
-
+        showMessage(error.message||'Login failed. Please try again.');
+    } finally {
+        signingIn=false;
+        ui.pinInput.value='';
+        ui.pinInput.disabled=false;
+        ui.csmSelect.disabled=!directoryReady;
+        ui.loginButton.disabled=!directoryReady;
+        ui.loginButton.textContent='SIGN IN';
     }
-
-}
-
-
-// ============================================================
-// 18. REFRESH BUTTON
-// ============================================================
-
-refreshButton.addEventListener("click", async function() {
-
-    await loadDashboard();
-
 });
-
-
-// ============================================================
-// 19. AUTHENTICATION STATE LISTENER
-// ============================================================
-
-supabase.auth.onAuthStateChange((event, session) => {
-
-    if (event === "SIGNED_OUT") {
-
-        showLogin();
-
-    }
-
-});
-
-
-// ============================================================
-// 20. INITIALISE APPLICATION
-// ============================================================
-
-async function initialiseApplication() {
-
+ui.headerLogoutButton.addEventListener('click',async()=>{
+    if (!supabase || signingOut) return;
+    signingOut=true;
+    ui.headerLogoutButton.disabled=true;
+    ui.headerLogoutButton.textContent='Signing out…';
+    // Invalidate data requests and remove rendered private data immediately.
     showLogin();
+    clearMessage();
+    ui.loginButton.disabled=true;
+    try {
+        const {error}=await supabase.auth.signOut({scope:'local'});
+        if (error) throw error;
+        ui.csmSelect.value='';
+    } catch(error) {
+        showMessage('Sign-out could not be confirmed. Refresh the page before signing in again.');
+    } finally {
+        signingOut=false;
+        ui.headerLogoutButton.disabled=false;
+        ui.headerLogoutButton.textContent='Sign Out';
+        ui.loginButton.disabled=!directoryReady || ui.message.classList.contains('error');
+    }
+});
+ui.refreshButton.addEventListener('click',loadDashboard);
 
-
-    // Load CSM names in the login dropdown.
-
-    await loadCSMDirectory();
-
-
-    // Restore an existing authenticated session, if available.
-
-    await checkExistingSession();
-
+async function restoreSession() {
+    const {data,error}=await supabase.auth.getSession();
+    if (error) throw error;
+    if (!data?.session) return;
+    const userId=data.session.user.id;
+    const {data:csm,error:profileError}=await supabase.from('csm_users').select('csm_name')
+        .eq('auth_user_id',userId).maybeSingle();
+    if (profileError) throw new Error('Unable to verify existing CSM session: '+profileError.message);
+    if (!csm) {
+        const {error:logoutError}=await supabase.auth.signOut({scope:'local'});
+        if (logoutError) throw logoutError;
+        return;
+    }
+    showDashboard(userId,csm.csm_name);
+    await loadDashboard();
 }
-
-
-initialiseApplication();
-
-
-// ============================================================
-// END OF APPLICATION SCRIPT
-// ============================================================
+async function initialise() {
+    showLogin();
+    try {
+        const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+        supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:false}});
+        // No Supabase calls from within the auth callback (avoids auth-lock deadlocks).
+        supabase.auth.onAuthStateChange((event,session)=>{
+            if (event==='SIGNED_OUT') showLogin();
+            else if (activeUserId && session?.user?.id && session.user.id!==activeUserId) {
+                showLogin();
+                showMessage('Session changed. Refresh this page to continue.');
+                ui.loginButton.disabled=true;
+            }
+        });
+        // Restore first; do not enable login until restoration has completed.
+        try { await restoreSession(); }
+        catch(error) {
+            try { await supabase.auth.signOut({scope:'local'}); } catch {}
+            showLogin();
+        }
+        await loadCSMDirectory();
+    } catch(error) {
+        showMessage('Unable to initialise the dashboard. Check your internet connection and refresh the page.');
+        ui.loginButton.disabled=true;
+    }
+}
+initialise();
 
 </script>
-
 </body>
-
 </html>
